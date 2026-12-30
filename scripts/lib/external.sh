@@ -201,14 +201,27 @@ install_discord() {
 }
 
 install_notion() {
+  local data_home=${XDG_DATA_HOME:-${HOME}/.local/share}
+  local desktop_id=com.notion.app.desktop.notion.desktop
+  local exported_entry="${data_home}/flatpak/exports/share/applications/${desktop_id}"
+  local desktop_entry="${data_home}/applications/${desktop_id}"
+
   if flatpak info --user com.notion.app.desktop.notion stable >/dev/null 2>&1; then
     log_info "Notion Flatpak is already installed."
-    return
+  else
+    log_info "Installing Notion Desktop for the current user."
+    flatpak install --user --assumeyes --noninteractive --from \
+      https://app.linux-packages.notion.com/notion.flatpakref
   fi
 
-  log_info "Installing Notion Desktop for the current user."
-  flatpak install --user --assumeyes --noninteractive --from \
-    https://app.linux-packages.notion.com/notion.flatpakref
+  [[ -f ${exported_entry} ]] || die "Notion Flatpak did not export its desktop entry."
+  # The browser must find the login handler even without Flatpak's XDG_DATA_DIRS.
+  if [[ ! -e ${desktop_entry} && ! -L ${desktop_entry} ]]; then
+    mkdir -p "${data_home}/applications"
+    ln -sT "${exported_entry}" "${desktop_entry}"
+  fi
+  update-desktop-database "${data_home}/applications"
+  xdg-mime default "${desktop_id}" x-scheme-handler/notion x-scheme-handler/notion-agents
 }
 
 install_developer_gui_apps() {
