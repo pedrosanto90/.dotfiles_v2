@@ -200,6 +200,17 @@ install_discord() {
   "${SUDO[@]}" apt-get install --yes "${archive}"
 }
 
+install_notion() {
+  if flatpak info --user com.notion.app.desktop.notion stable >/dev/null 2>&1; then
+    log_info "Notion Flatpak is already installed."
+    return
+  fi
+
+  log_info "Installing Notion Desktop for the current user."
+  flatpak install --user --assumeyes --noninteractive --from \
+    https://app.linux-packages.notion.com/notion.flatpakref
+}
+
 install_developer_gui_apps() {
   local vscodium_key dbeaver_key bruno_key repository_changed=0 package
   local -a packages=(codium dbeaver-ce)

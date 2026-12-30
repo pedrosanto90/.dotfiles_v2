@@ -11,4 +11,8 @@ if [[ -x ${quickshell_bin} && -f ${config} ]] \
   exit 0
 fi
 
+if [[ -r /etc/profile.d/flatpak.sh ]]; then
+  XDG_DATA_DIRS=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
+  source /etc/profile.d/flatpak.sh
+fi
 exec wofi --show drun --allow-images

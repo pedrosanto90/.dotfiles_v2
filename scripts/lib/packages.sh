@@ -30,7 +30,7 @@ readonly DEBIAN_PACKAGES=(
   papirus-icon-theme nwg-look fontconfig libnotify-bin librsvg2-common sound-theme-freedesktop
   sassc gtk2-engines-murrine gnome-themes-extra
   libgtk-4-dev libgtk4-layer-shell-dev libadwaita-1-dev libxml2-utils
-  ca-certificates gnupg util-linux procps dbus-user-session libpam-systemd
+  ca-certificates gnupg util-linux procps dbus-user-session libpam-systemd flatpak
   tree-sitter-cli
   libvirt-daemon-system qemu-utils virt-manager swtpm swtpm-tools
   qemu-system-modules-spice gir1.2-spiceclientgtk-3.0

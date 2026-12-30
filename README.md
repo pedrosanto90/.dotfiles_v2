@@ -21,9 +21,10 @@ A complete, minimalist, keyboard-first development environment for **Debian 13 S
 - PipeWire/WirePlumber, NetworkManager, multi-protocol VPN support, Bluetooth, and PolicyKit
 - Wayland portals for screen sharing, Flatpak, and Electron applications
 - Brave exclusively from its official repository, launched through Ozone/Wayland
-- Brave PWAs for Webex, Excalidraw, WhatsApp, Amália, Notion, Telegram, Spotify, and ChatGPT
+- Brave PWAs for Webex, Excalidraw, WhatsApp, Amália, Notion Web, Telegram, Spotify, and ChatGPT
 - Bruno REST client, Slack, Discord, VSCodium, and DBeaver Community from official distribution channels
 - Evolution mail, calendar, contacts, and groupware
+- Notion Desktop installed per user from Notion's Flatpak repository
 - Repository-managed VSCodium settings, keybindings, and extension inventory
 - Thunar, Yazi, Gwenview/Zathura image and PDF viewing, persistent clipboard history, screenshots, and USB automounting
 - Searchable Sway, tmux, and Neovim keybinding reference
@@ -154,6 +155,7 @@ Software outside Debian and its source:
 | Discord | Official stable Discord `.deb` release package on `amd64` |
 | VSCodium | Officially documented VSCodium APT repository |
 | DBeaver Community | Official DBeaver APT repository |
+| Notion Desktop | Per-user Flatpak from Notion's Linux repository |
 | NVM | Latest tag from the official `nvm-sh/nvm` repository |
 | Node.js | Latest LTS resolved by NVM |
 | Codex CLI | `@openai/codex` globally through npm |
@@ -172,7 +174,9 @@ Software outside Debian and its source:
 
 Ghostty uses Courier Prime at 12 pt with 95% background opacity. JetBrainsMono Nerd Font remains installed for the desktop and can be selected using the commented line in `configs/ghostty/config`. Courier Prime is installed under `~/.local/share/fonts/CourierPrime`, including its OFL license.
 
-The installer deploys `/etc/brave/policies/managed/debian-sway-dev-pwas.json` through `scripts/system/install-brave-pwas.sh`. Brave then installs Webex, Excalidraw, WhatsApp Web, Amália, Notion, Telegram Web, Spotify, and ChatGPT as windowed PWAs for each Brave profile. ChatGPT is not installed as a native Debian package. Restart Brave after the first installation so it can process the policy and create the application launchers.
+The installer deploys `/etc/brave/policies/managed/debian-sway-dev-pwas.json` through `scripts/system/install-brave-pwas.sh`. Brave then installs Webex, Excalidraw, WhatsApp Web, Amália, Notion Web, Telegram Web, Spotify, and ChatGPT as windowed PWAs for each Brave profile. ChatGPT is not installed as a native Debian package. Restart Brave after the first installation so it can process the policy and create the application launchers.
+
+Open Notion Desktop by searching for **Notion** in the application launcher (`Super + D`).
 
 Because these are force-installed browser applications, Brave keeps them synchronized with the policy and does not offer an uninstall button for them. Remove the policy file first if the PWAs should later be removed through Brave.
 
